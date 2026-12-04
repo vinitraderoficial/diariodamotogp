@@ -7,6 +7,9 @@ e rode `python3 build.py`. As páginas .html são reescritas na pasta do site.
 import html, json, pathlib, datetime
 
 ROOT = pathlib.Path(__file__).parent
+# Portal de notícias desligado por enquanto: só a loja e a política de privacidade ficam no ar.
+# Para religar, troque para True e rode `python3 build.py`.
+PORTAL_ATIVO = False
 SITE = "https://diariodamotogp.com.br"
 YT = "https://www.youtube.com/@diariodamotogp"
 MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"]
@@ -138,9 +141,12 @@ NAV = [("index.html","Notícias"),("calendario.html","Calendário"),("classifica
 def layout(path, title, desc, body, active="", jsonld=None):
     depth = path.count("/")
     up = "../" * depth
-    nav = "".join(f'<a href="{up}{h}"{" aria-current=page" if h==active else ""}>{n}</a>' for h,n in NAV)
+    nav = "".join(f'<a href="{up}{h}"{" aria-current=page" if h==active else ""}>{n}</a>' for h,n in NAV) if PORTAL_ATIVO else ""
     prox = CALENDARIO_2027[0]
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
+    secoes = (f'''<div><b>Seções</b><a href="{up}index.html">Notícias</a><a href="{up}calendario.html">Calendário 2027</a><a href="{up}classificacao.html">Classificação</a><a href="{up}loja/">Loja</a></div>
+<div><b>Institucional</b><a href="{up}sobre.html">Sobre</a><a href="{up}contato.html">Contato</a><a href="{up}privacidade.html">Política de privacidade</a></div>
+''' if PORTAL_ATIVO else f'<div><b>Loja do Diário</b><a href="{up}loja/">Ver a loja</a><a href="{up}privacidade.html">Política de privacidade</a></div>')
     canon = SITE + "/" + ("" if path=="index.html" else path)
     return f'''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -151,17 +157,15 @@ def layout(path, title, desc, body, active="", jsonld=None):
 <link rel="stylesheet" href="{up}assets/site.css">{ld}
 </head><body>
 <header class="top"><div class="wrap">
-<a class="brand" href="{up}index.html"><img src="{up}assets/logo-sm.jpg" alt=""><b>Diário da MotoGP</b></a>
+<a class="brand" href="{up}{'index.html' if PORTAL_ATIVO else 'loja/'}"><img src="{up}assets/logo-sm.jpg" alt=""><b>Diário da MotoGP</b></a>
 <nav class="nav" aria-label="Seções">{nav}</nav>
 <a class="shop" href="{up}loja/">Loja</a>
 </div></header>
-<div class="ticker"><div class="wrap"><span class="tag">Próxima etapa</span><span><b>{gp_nome(prox[2])}</b> · {data_br(prox[1])}</span><span>Campeão 2026: <b>Marc Márquez</b></span><span>Diogo Moreira: <b>15º</b> em 2026</span></div></div>
+{'<div class="ticker"><div class="wrap">' if PORTAL_ATIVO else '<!--'}<span class="tag">Próxima etapa</span><span><b>{gp_nome(prox[2])}</b> · {data_br(prox[1])}</span><span>Campeão 2026: <b>Marc Márquez</b></span><span>Diogo Moreira: <b>15º</b> em 2026</span>{'</div></div>' if PORTAL_ATIVO else '-->'}
 <main class="wrap">{body}</main>
 <footer><div class="wrap cols">
 <div><b>Diário da MotoGP</b>Notícias da MotoGP em português, de forma simples e direta. Também no YouTube: <a href="{YT}" style="display:inline;color:#fff">@diariodamotogp</a>.</div>
-<div><b>Seções</b><a href="{up}index.html">Notícias</a><a href="{up}calendario.html">Calendário 2027</a><a href="{up}classificacao.html">Classificação</a><a href="{up}loja/">Loja</a></div>
-<div><b>Institucional</b><a href="{up}sobre.html">Sobre</a><a href="{up}contato.html">Contato</a><a href="{up}privacidade.html">Política de privacidade</a></div>
-</div></footer>
+{secoes}</div></footer>
 </body></html>
 '''
 
@@ -262,7 +266,7 @@ def institucionais():
 <h2>Cookies e publicidade</h2><p>Podemos exibir anúncios do Google AdSense. O Google e seus parceiros usam cookies para mostrar anúncios com base nas suas visitas a este e a outros sites. Você pode desativar a publicidade personalizada nas <a href="https://adssettings.google.com">Configurações de anúncios do Google</a> e saber mais em <a href="https://policies.google.com/technologies/ads">Como o Google usa cookies em publicidade</a>.</p>
 <h2>Medição de audiência</h2><p>Podemos usar ferramentas de estatística, como o Google Analytics, para entender quantas pessoas visitam o site e quais páginas são mais lidas. Esses dados são agregados e não identificam você.</p>
 <h2>Links de afiliado</h2><p>A Loja do Diário leva você para lojas como Mercado Livre, Shopee e Netshoes por meio de links de afiliado. Ao clicar, a loja pode registrar um cookie para identificar que a visita veio daqui. A compra, o pagamento e a entrega acontecem inteiramente na loja, sob a política de privacidade dela.</p>
-<h2>Seus direitos</h2><p>Você pode pedir informações sobre seus dados ou a exclusão deles pela nossa página de <a href="contato.html">contato</a>.</p></article></div>'''
+<h2>Seus direitos</h2><p>Você pode pedir informações sobre seus dados ou a exclusão deles pelo nosso canal no YouTube, <a href="https://www.youtube.com/@diariodamotogp">@diariodamotogp</a>.</p></article></div>'''
     write("privacidade.html", layout("privacidade.html","Política de privacidade | Diário da MotoGP","Como o Diário da MotoGP trata dados, cookies, anúncios e links de afiliado.",priv,""))
 
 def sitemap():
@@ -271,6 +275,19 @@ def sitemap():
     write("sitemap.xml", xml)
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 
+def so_loja():
+    """Com o portal desligado: a raiz leva para a loja e só a privacidade continua publicada."""
+    for f in ["calendario.html","classificacao.html","sobre.html","contato.html"]:
+        (ROOT/f).unlink(missing_ok=True)
+    for f in (ROOT/"noticias").glob("*.html"): f.unlink()
+    write("index.html", '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Loja Diário da MotoGP</title><meta http-equiv="refresh" content="0; url=loja/"><link rel="canonical" href="'+SITE+'/loja/"></head><body><a href="loja/">Ir para a loja</a></body></html>\n')
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE}/loja/</loc></url><url><loc>{SITE}/privacidade.html</loc></url></urlset>\n')
+    write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+
 if __name__ == "__main__":
-    home(); [artigo(n) for n in NOTICIAS]; calendario(); classificacao(); institucionais(); sitemap()
+    institucionais()
+    if PORTAL_ATIVO:
+        home(); [artigo(n) for n in NOTICIAS]; calendario(); classificacao(); sitemap()
+    else:
+        so_loja()
     print("ok")
