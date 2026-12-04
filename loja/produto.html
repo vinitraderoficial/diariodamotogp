@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produto | Loja Diário da MotoGP</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@700;800&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Página de produto da Loja do Diário: mesma lógica da página do Mercado Livre
+   (galeria, preço, botão de compra, o que você precisa saber, descrição),
+   com as cores do canal e sem o nome do vendedor. */
+:root{color-scheme:light;--bg:#eef0f3;--card:#fff;--ink:#14161c;--mut:#5d6370;--line:#e2e5ea;--asf:#0d0e12;--red:#e30b2c;--blue:#1f5bff;--grn:#0b8a3e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(3vw,14px)}
+header{background:var(--asf);color:#fff;box-shadow:0 2px 0 var(--red)}
+.top{display:flex;align-items:center;gap:12px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{width:44px;height:44px;border-radius:50%;border:2px solid var(--red)}
+.brand b{font:800 22px/1 "Saira Condensed",sans-serif}
+.search{flex:1;display:flex;background:#fff;border-radius:999px;overflow:hidden;height:44px}
+.search input{flex:1;border:0;padding:0 16px;font:16px Saira,sans-serif;outline:0;color:#14161c}
+.search button{border:0;background:var(--red);color:#fff;width:52px}
+.crumb{font-size:14px;color:var(--mut);margin:16px 0 10px}
+.crumb a{color:var(--blue);text-decoration:none}
+.box{background:var(--card);border-radius:12px;padding:clamp(14px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 300px;gap:28px}
+.gal{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
+.thumbs{display:flex;flex-direction:column;gap:8px}
+.thumbs button{width:56px;height:56px;border:1px solid var(--line);border-radius:8px;background:#f5f6f8;padding:4px}
+.thumbs button[aria-pressed=true]{border:2px solid var(--blue)}
+.thumbs svg,.thumbs img{width:100%;height:100%;object-fit:contain}
+.main{aspect-ratio:1;background:#f5f6f8;border-radius:12px;display:grid;place-items:center}
+.main svg{width:62%;height:62%}.main img{width:100%;height:100%;object-fit:contain}
+.cond{color:var(--mut);font-size:14px}
+h1{font-size:24px;line-height:1.25;margin:6px 0 10px;font-weight:600}
+.tag{display:inline-block;background:#ff7a00;color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px;margin-bottom:6px}
+.old{color:var(--mut);text-decoration:line-through}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font-size:38px;font-weight:500;white-space:nowrap}
+.off{color:var(--grn);font-weight:700;white-space:nowrap}
+.inst{color:var(--grn);margin:2px 0 14px}
+.know h2{font-size:17px;margin:14px 0 6px}
+.know ul{margin:0;padding-left:20px;color:#2b2f38}
+.buy{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;align-self:start}
+.ship{color:var(--grn);font-weight:600}
+.storeb{font-size:14px;color:var(--mut)}
+.storeb b{color:var(--ink)}
+.cta{display:flex;justify-content:center;align-items:center;min-height:50px;border-radius:10px;font-weight:700;text-decoration:none;font-size:17px}
+.cta.go{background:var(--blue);color:#fff}
+.cta.fav{background:#e8efff;color:var(--blue);border:0;width:100%}
+.cta.fav[aria-pressed=true]{background:#ffe4e8;color:var(--red)}
+.safe{font-size:14px;color:var(--mut);display:grid;gap:8px}
+.safe div{display:grid;grid-template-columns:20px 1fr;gap:8px}
+.sec{background:var(--card);border-radius:12px;padding:clamp(14px,2.4vw,28px);margin-top:16px}
+.sec h2{font:800 28px/1.1 "Saira Condensed",sans-serif;margin:0 0 14px}
+table{width:100%;border-collapse:collapse;max-width:640px}
+td{padding:10px 12px;border-bottom:1px solid var(--line)}
+tr:nth-child(odd) td{background:#f5f6f8}
+td:first-child{font-weight:600;width:45%}
+.desc{white-space:pre-line;max-width:70ch;color:#2b2f38}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.rel a{border:1px solid var(--line);border-radius:12px;text-decoration:none;overflow:hidden;background:#fff}
+.rel .p{aspect-ratio:1;background:#f5f6f8;display:grid;place-items:center}
+.rel .p svg{width:56%;height:56%}.rel .p img{width:100%;height:100%;object-fit:contain}
+.rel div.t{padding:10px;font-size:14px}
+.rel b{display:block;font-size:19px;font-weight:600}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+.empty{background:var(--card);border-radius:12px;padding:40px;text-align:center}
+footer{background:var(--asf);color:#aeb4c2;margin-top:30px;padding:24px 0 34px;font-size:14px}
+footer a{color:#fff}
+@media(max-width:1000px){.box{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.buy{grid-column:1/-1}}
+@media(max-width:680px){.box{grid-template-columns:1fr}.gal{grid-template-columns:1fr}.thumbs{flex-direction:row;order:2}.price b{font-size:32px}.top{flex-wrap:wrap}.search{order:3;flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+ <a class="brand" href="index.html"><img src="../assets/logo-sm.jpg" alt=""><b>Diário da MotoGP</b></a>
+ <form class="search" action="index.html" role="search"><input name="q" type="search" placeholder="Buscar na loja…" aria-label="Buscar produtos"><button aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+</div></header>
+
+<main class="wrap" id="app"><div class="empty">Carregando produto…</div></main>
+
+<footer><div class="wrap">Esta é uma vitrine: a compra, o pagamento e a entrega acontecem na loja oficial. Os links são de afiliado; posso receber comissão, sem custo extra para você. Preços podem mudar na loja. · <a href="../index.html">Notícias</a> · <a href="../privacidade.html">Privacidade</a></div></footer>
+
+<script src="produtos.js"></script>
+<script>
+{
+const CATN={moto:'Moto e piloto',celulares:'Celulares',eletronicos:'Eletrônicos',tenis:'Tênis',casa:'Casa',pet:'Pet',beleza:'Beleza',games:'Games',ferramentas:'Ferramentas'};
+const id=+new URLSearchParams(location.search).get('id');
+const p=PRODUTOS.find(x=>x.id===id);
+const app=document.getElementById('app');
+let favs=[];try{favs=JSON.parse(localStorage.getItem('dmgp-favs')||'[]')}catch(e){}
+if(!p){app.innerHTML='<div class="empty">Produto não encontrado. <a href="index.html">Voltar para a loja</a></div>'}
+else{
+ document.title=p.n+' | Loja Diário da MotoGP';
+ const L=LOJA[p.loja]||LOJA.ml, off=p.de?Math.round((1-p.p/p.de)*100):0;
+ const n=p.fotos&&p.fotos.length?p.fotos.length:1;
+ const specs=p.specs||[['Categoria',CATN[p.cat]||p.cat],['Loja',L[0]]];
+ const desc=p.desc||'Descrição completa do produto, igual à da loja, vai aparecer aqui quando o produto real for cadastrado.';
+ const rel=PRODUTOS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,6);
+ const know=(p.specs||[]).slice(0,4).map(s=>`<li>${esc(s[0])}: ${esc(s[1])}</li>`).join('')||`<li>Vendido e entregue pela loja ${L[0]}</li><li>Garantia e devolução pela loja</li>`;
+ app.innerHTML=`<div class="crumb"><a href="index.html">Loja</a> › <a href="index.html?cat=${p.cat}">${esc(CATN[p.cat]||p.cat)}</a></div>
+ <div class="box">
+  <div class="gal"><div class="thumbs">${Array.from({length:n},(_,i)=>`<button data-i="${i}" aria-pressed="${i===0}" aria-label="Foto ${i+1}">${fotoOuIcone(p,i)}</button>`).join('')}</div><div class="main" id="main">${fotoOuIcone(p,0)}</div></div>
+  <div>
+   <div class="cond">Novo</div>${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}
+   <h1>${esc(p.n)}</h1>
+   ${p.de?`<div class="old">${brl(p.de)}</div>`:''}
+   <div class="price"><b>${brl(p.p)}</b>${off>0?`<span class="off">${off}% OFF</span>`:''}</div>
+   <div class="inst">em até 10x ${brl(p.p/10)}</div>
+   <div class="know"><h2>O que você precisa saber sobre este produto</h2><ul>${know}</ul></div>
+  </div>
+  <div class="buy">
+   <div class="ship">Frete e prazo calculados na loja com o seu CEP</div>
+   <div class="storeb">Compra finalizada no <b>${L[0]}</b></div>
+   <a class="cta go" href="${esc(p.link)}" target="_blank" rel="sponsored noopener">Comprar agora</a>
+   <button class="cta fav" id="fav" aria-pressed="${favs.includes(p.id)}">${favs.includes(p.id)?'Salvo nos favoritos':'Adicionar aos favoritos'}</button>
+   <div class="safe"><div><span>✓</span><span>Pagamento com Pix, cartão ou boleto direto na loja</span></div><div><span>✓</span><span>Garantia e devolução pelas regras da loja</span></div><div><span>✓</span><span>Mesmo preço que você encontraria na loja</span></div></div>
+  </div>
+ </div>
+ <div class="sec"><h2>Características</h2><table>${specs.map(s=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join('')}</table></div>
+ <div class="sec"><h2>Descrição</h2><div class="desc">${esc(desc)}</div>${p.desc?'':'<p class="note">Produto de exemplo.</p>'}</div>
+ ${rel.length?`<div class="sec"><h2>Você também pode gostar</h2><div class="rel">${rel.map(r=>`<a href="produto.html?id=${r.id}"><div class="p">${fotoOuIcone(r)}</div><div class="t">${esc(r.n)}<b>${brl(r.p)}</b></div></a>`).join('')}</div></div>`:''}`;
+ app.querySelector('.thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  for(const t of app.querySelectorAll('.thumbs button'))t.setAttribute('aria-pressed',t===b);
+  document.getElementById('main').innerHTML=fotoOuIcone(p,+b.dataset.i)});
+ document.getElementById('fav').addEventListener('click',e=>{const on=favs.includes(p.id);favs=on?favs.filter(x=>x!==p.id):[...favs,p.id];
+  try{localStorage.setItem('dmgp-favs',JSON.stringify(favs))}catch(err){}
+  e.currentTarget.setAttribute('aria-pressed',!on);e.currentTarget.textContent=on?'Adicionar aos favoritos':'Salvo nos favoritos'});
+}
+}
+</script>
+</body>
+</html>

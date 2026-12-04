@@ -1,0 +1,98 @@
+/* Diário da MotoGP — estilo do portal
+   Voz: redação de paddock, direta e rápida
+   Cores: asfalto #0d0e12, vermelho corrida #e30b2c, azul #1f5bff, papel branco
+   Tipos: Saira Condensed (títulos) + Saira (texto) */
+:root{color-scheme:light;--bg:#f3f4f6;--card:#fff;--ink:#14161c;--mut:#5d6370;--line:#e2e5ea;--asf:#0d0e12;--red:#e30b2c;--blue:#1f5bff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Saira,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+h1,h2,h3,.cond{font-family:"Saira Condensed",Saira,sans-serif;line-height:1.08;text-wrap:balance}
+/* topo */
+.top{background:var(--asf);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 3px 0 var(--red)}
+.top .wrap{display:flex;align-items:center;gap:18px;min-height:68px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand img{width:46px;height:46px;border-radius:50%;border:2px solid var(--red)}
+.brand b{font:800 24px/1 "Saira Condensed",sans-serif}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav a{flex:none;text-decoration:none;color:#c9ceda;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+.nav a:hover,.nav a[aria-current=page]{color:#fff;background:#1d2029}
+.shop{flex:none;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;font-size:15px}
+.ticker{background:#16181f;color:#c9ceda;font-size:14px}
+.ticker .wrap{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;min-height:38px;align-items:center;white-space:nowrap}
+.ticker b{color:#fff}
+.ticker .tag{background:var(--red);color:#fff;font-weight:700;padding:2px 8px;border-radius:4px}
+/* conteúdo */
+main{padding:26px 0 10px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px}
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--card);border-radius:14px;overflow:hidden;text-decoration:none;border:1px solid var(--line)}
+.lead .txt{padding:22px}
+.lead h2{font-size:clamp(28px,3.4vw,40px);margin:8px 0 10px}
+.kicker{display:inline-block;background:var(--red);color:#fff;font:700 13px/1 Saira,sans-serif;padding:5px 9px;border-radius:5px}
+.meta{color:var(--mut);font-size:14px}
+.cover{aspect-ratio:16/9;background:var(--asf);position:relative;overflow:hidden}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column}
+.item .txt{padding:14px 16px 18px}
+.item h3{font-size:23px;margin:8px 0 6px}
+.item p{margin:0;color:var(--mut);font-size:15px}
+.lead:hover h2,.item:hover h3{color:var(--red)}
+aside .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px}
+aside h2{font-size:26px;margin:0 0 10px}
+.mini{width:100%;border-collapse:collapse;font-size:15px}
+.mini td{padding:7px 4px;border-bottom:1px solid var(--line)}
+.mini td:first-child{width:28px;font-weight:700;color:var(--mut)}
+.mini td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.more{display:inline-block;margin-top:10px;color:var(--red);font-weight:700;text-decoration:none}
+.next{background:var(--asf)!important;color:#fff;border:0!important;background-image:repeating-linear-gradient(135deg,#ffffff0a 0 12px,transparent 12px 24px)!important}
+.next .gp{font:800 30px/1.05 "Saira Condensed",sans-serif;margin:4px 0}
+.clock{display:flex;gap:6px;margin-top:10px}
+.clock div{background:var(--red);border-radius:8px;padding:6px 0;flex:1;text-align:center;font:800 26px/1 "Saira Condensed",sans-serif}
+.clock small{display:block;font:500 11px/1.4 Saira,sans-serif;opacity:.85}
+.promo{display:flex;gap:14px;align-items:center;text-decoration:none}
+.promo img{width:64px;height:64px;border-radius:50%}
+.promo b{display:block;font:800 22px/1.1 "Saira Condensed",sans-serif}
+/* espaço de anúncio: aparece só quando o AdSense for ativado */
+.ad{display:none}
+.ads-on .ad{display:block;min-height:120px;margin:18px 0}
+/* página de texto */
+.page{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,40px)}
+.page h1{font-size:clamp(32px,4.4vw,50px);margin:10px 0 12px}
+.page .sub{font-size:19px;color:var(--mut);margin:0 0 14px}
+.page article{max-width:68ch}
+.page article h2{font-size:28px;margin:28px 0 8px}
+.page article p{margin:0 0 16px}
+.page .cover{border-radius:12px;margin:18px 0}
+.facts{background:var(--bg);border-left:4px solid var(--red);border-radius:8px;padding:12px 16px;margin:18px 0}
+.facts ul{margin:6px 0 0;padding-left:20px}
+table.std{width:100%;border-collapse:collapse;font-size:16px}
+.std th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:8px 6px}
+.std td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.std td.n{text-align:right;font-weight:700;white-space:nowrap}
+.std tr.top3 td:first-child{color:var(--red);font-weight:800}
+.std .flag{color:var(--mut);font-size:13px}
+.std .br td{background:#fff6d6}
+.race{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.race .rd{font:800 30px/1 "Saira Condensed",sans-serif;color:var(--red);text-align:center}
+.race b{font-size:18px}
+.race .dt{font-weight:700;white-space:nowrap;text-align:right}
+.race.hl{background:#fff6d6;border-radius:10px;padding-inline:10px}
+.pill{font-size:12px;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.scroll{overflow-x:auto}
+footer{background:var(--asf);color:#aeb4c2;margin-top:40px;padding:30px 0 40px;font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer b{color:#fff;display:block;margin-bottom:6px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{color:#fff}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.lead{grid-template-columns:1fr}}
+@media(max-width:640px){
+ .top .wrap{gap:8px;padding-block:8px}.nav{order:3;flex-basis:100%}.shop{margin-left:auto}
+ .list{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr}
+ .race{grid-template-columns:44px minmax(0,1fr)}.race .dt{grid-column:2;text-align:left}
+ .std .hide{display:none}}
+.ticker span{flex:none}
+.lead .cover{aspect-ratio:auto;min-height:260px;height:100%}
