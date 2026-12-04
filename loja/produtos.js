@@ -9,6 +9,10 @@
    Os produtos abaixo são EXEMPLOS e serão trocados pelos reais. */
 const LINK='https://meli.la/1oVrQN5';
 const PRODUTOS=[
+ {n:'Capacete KYT TT-Course Fuselage Yellow + Kit Viseira Extra',p:849,loja:'ml',cat:'moto',ic:'capacete',flash:1,tag:'Indicado no canal',
+  link:'https://meli.la/1abEJnv',real:1,
+  specs:[['Marca','KYT'],['Modelo','TT-Course Fuselage'],['Cor','Amarelo'],['Inclui','Viseira extra'],['Avaliação na loja','4,9 de 5 (mais de 100 vendidos)'],['Frete','Grátis']],
+  desc:'Capacete integral KYT TT-Course na pintura Fuselage amarela, acompanhado de uma viseira extra. Em até 10x de R$ 84,90 sem juros no Mercado Livre, com frete grátis.\n\nEscolha o tamanho e confira estoque, frete e prazo direto na página do Mercado Livre.'},
  {n:'Capacete fechado esportivo com viseira fumê',p:449.9,de:599.9,loja:'ml',cat:'moto',ic:'capacete',flash:1,tag:'Mais vendido'},
  {n:'Jaqueta motociclista impermeável com proteções',p:389.9,de:529.9,loja:'ml',cat:'moto',ic:'jaqueta'},
  {n:'Luva de couro para moto com proteção nos dedos',p:89.9,de:139.9,loja:'sh',cat:'moto',ic:'luva',flash:1},
@@ -33,7 +37,7 @@ const PRODUTOS=[
  {n:'Jogo de chaves combinadas 12 peças',p:99.9,de:149.9,loja:'ml',cat:'ferramentas',ic:'chave'},
  {n:'Calibrador de pneus digital portátil',p:129.9,de:189.9,loja:'sh',cat:'ferramentas',ic:'pneu'},
  {n:'Capa de chuva motociclista conjunto',p:119.9,de:159.9,loja:'ml',cat:'moto',ic:'jaqueta'}
-].map((x,i)=>({id:i,link:LINK,...x}));
+].map((x,i)=>({id:i,...x,link:x.link||LINK}));
 
 
 
