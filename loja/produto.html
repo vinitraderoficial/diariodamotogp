@@ -86,7 +86,7 @@ footer a{color:#fff}
 
 <footer><div class="wrap">Esta é uma vitrine: a compra, o pagamento e a entrega acontecem na loja oficial. Os links são de afiliado; posso receber comissão, sem custo extra para você. Preços podem mudar na loja. · <a href="../privacidade.html">Privacidade</a></div></footer>
 
-<script src="produtos.js?v=20261207d"></script>
+<script src="produtos.js?v=20261207e"></script>
 <script>
 {
 const CATN=Object.fromEntries(CATEGORIAS.map(c=>[c.id,c.nome]));
@@ -119,7 +119,7 @@ else{
    <div class="storeb">Compra finalizada no <b>${L[0]}</b></div>
    <a class="cta go" href="${esc(p.link)}" target="_blank" rel="sponsored noopener">Comprar agora</a>
    <button class="cta fav" id="fav" aria-pressed="${favs.includes(p.id)}">${favs.includes(p.id)?'Salvo nos favoritos':'Adicionar aos favoritos'}</button>
-   <div class="safe"><div><span>✓</span><span>Pagamento com Pix, cartão ou boleto direto na loja</span></div><div><span>✓</span><span>Garantia e devolução pelas regras da loja</span></div><div><span>✓</span><span>Mesmo preço que você encontraria na loja</span></div></div>
+   <div class="safe"><div><span>✓</span><span>Pagamento com Pix ou cartão direto na loja</span></div><div><span>✓</span><span>Garantia e devolução pelas regras da loja</span></div><div><span>✓</span><span>Mesmo preço que você encontraria na loja</span></div></div>
   </div>
  </div>
  <div class="sec"><h2>Características</h2><table>${specs.map(s=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join('')}</table></div>
