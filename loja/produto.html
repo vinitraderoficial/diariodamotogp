@@ -86,10 +86,10 @@ footer a{color:#fff}
 
 <footer><div class="wrap">Esta é uma vitrine: a compra, o pagamento e a entrega acontecem na loja oficial. Os links são de afiliado; posso receber comissão, sem custo extra para você. Preços podem mudar na loja. · <a href="../privacidade.html">Privacidade</a></div></footer>
 
-<script src="produtos.js?v=20261207"></script>
+<script src="produtos.js?v=20261207b"></script>
 <script>
 {
-const CATN={moto:'Moto e piloto',celulares:'Celulares',eletronicos:'Eletrônicos',tenis:'Tênis',casa:'Casa',pet:'Pet',beleza:'Beleza',games:'Games',ferramentas:'Ferramentas'};
+const CATN=Object.fromEntries(CATEGORIAS.map(c=>[c.id,c.nome]));
 const id=+new URLSearchParams(location.search).get('id');
 const p=PRODUTOS.find(x=>x.id===id);
 const app=document.getElementById('app');
@@ -103,7 +103,7 @@ else{
  const desc=p.desc||'Descrição completa do produto, igual à da loja, vai aparecer aqui quando o produto real for cadastrado.';
  const rel=PRODUTOS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,6);
  const know=(p.specs||[]).slice(0,4).map(s=>`<li>${esc(s[0])}: ${esc(s[1])}</li>`).join('')||`<li>Vendido e entregue pela loja ${L[0]}</li><li>Garantia e devolução pela loja</li>`;
- app.innerHTML=`<div class="crumb"><a href="index.html">Loja</a> › <a href="index.html?cat=${p.cat}">${esc(CATN[p.cat]||p.cat)}</a></div>
+ app.innerHTML=`<div class="crumb"><a href="index.html">Loja</a> › <a href="index.html?cat=${p.cat}">${esc(CATN[p.cat]||p.cat)}</a>${p.sub?` › <a href="index.html?cat=${p.cat}&sub=${p.sub}">${esc((CATEGORIAS.find(c=>c.id===p.cat)?.subs.find(x=>x[0]===p.sub)||[,''])[1])}</a>`:''}</div>
  <div class="box">
   <div class="gal"><div class="thumbs">${Array.from({length:n},(_,i)=>`<button data-i="${i}" aria-pressed="${i===0}" aria-label="Foto ${i+1}">${fotoOuIcone(p,i)}</button>`).join('')}</div><div class="main" id="main">${fotoOuIcone(p,0)}</div></div>
   <div>

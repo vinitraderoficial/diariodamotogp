@@ -9,39 +9,55 @@
    Os produtos abaixo são EXEMPLOS e serão trocados pelos reais. */
 const LINK='https://meli.la/1oVrQN5';
 const PRODUTOS=[
- {n:'Capacete KYT TT-Course Fuselage Yellow + Kit Viseira Extra',p:849,loja:'ml',cat:'moto',ic:'capacete',flash:1,tag:'Indicado no canal',
+ {n:'Capacete KYT TT-Course Fuselage Yellow + Kit Viseira Extra',p:849,sub:'capacetes',marca:'KYT',loja:'ml',cat:'moto',ic:'capacete',flash:1,tag:'Indicado no canal',
   link:'https://meli.la/1abEJnv',real:1,
   fotos:["https://http2.mlstatic.com/D_NQ_NP_2X_970872-MLB104784763667_012026-F.webp", "https://http2.mlstatic.com/D_NQ_NP_2X_757434-MLB104241286622_012026-F.webp", "https://http2.mlstatic.com/D_NQ_NP_2X_858595-MLB104784583283_012026-F.webp", "https://http2.mlstatic.com/D_NQ_NP_2X_861269-MLB104786787185_012026-F.webp", "https://http2.mlstatic.com/D_NQ_NP_2X_992741-MLB104785865203_012026-F.webp", "https://http2.mlstatic.com/D_NQ_NP_2X_659662-MLB104784762071_012026-F.webp"],
   specs:[["Marca", "KYT"], ["Linha", "TT-Course"], ["Tipo de capacete", "Integral"], ["Estilo", "Esportivo"], ["Material externo", "ABS"], ["Material interno", "EPS"], ["Acabamento", "Brilhante"], ["Cor", "Amarelo (Fuselage)"], ["Inclui", "Viseira extra dourada"], ["Avaliação na loja", "4,9 de 5 (mais de 100 vendidos)"]],
   desc:"Acompanha o capacete:\n• Viseira original cristal com encaixe para Pinlock\n• Viseira extra dourada\n• Saqueto\n• Manuais e adesivos KYT\n• Caixa KYT\n\nO TT-Course é o modelo de entrada da KYT no turismo esportivo. Capacete integral em resina termoplástica com tecnologia ADT-Advanced, de alta resistência a impactos, e desenho testado em túnel de vento. Tem sistema de viseira com travamento mecânico e forro lavável.\n\nCaracterísticas:\n• Casco aerodinâmico em resina termoplástica ADT\n• Testado em túnel de vento (tecnologia WTT)\n• Várias entradas e saídas de ar\n• Forro lavável, de material antialérgico\n• Cinta jugular com engate rápido micrométrico\n• Forro preparado para intercomunicador embutido (modelos 2021 em diante)\n• Viseira com amplo campo de visão, preparada para Pinlock e antirriscos"},
- {n:'Capacete fechado esportivo com viseira fumê',p:449.9,de:599.9,loja:'ml',cat:'moto',ic:'capacete',flash:1,tag:'Mais vendido'},
- {n:'Jaqueta motociclista impermeável com proteções',p:389.9,de:529.9,loja:'ml',cat:'moto',ic:'jaqueta'},
- {n:'Luva de couro para moto com proteção nos dedos',p:89.9,de:139.9,loja:'sh',cat:'moto',ic:'luva',flash:1},
- {n:'Kit disco de freio dianteiro + pastilhas',p:219.9,de:289.9,loja:'ml',cat:'moto',ic:'disco',tag:'Mais vendido'},
- {n:'Kit relação corrente, coroa e pinhão',p:159.9,de:209.9,loja:'ml',cat:'moto',ic:'engrenagem'},
- {n:'Bota motociclista cano médio antiderrapante',p:329.9,de:449.9,loja:'ns',cat:'moto',ic:'bota'},
- {n:'Intercomunicador bluetooth para capacete',p:169.9,de:249.9,loja:'sh',cat:'moto',ic:'fone',flash:1},
- {n:'Smartphone 256 GB tela AMOLED 6,7"',p:1899,de:2499,loja:'ml',cat:'celulares',ic:'celular',flash:1},
- {n:'Smartphone 128 GB câmera tripla',p:1099,de:1399,loja:'ml',cat:'celulares',ic:'celular'},
- {n:'Suporte de celular para guidão com carregador USB',p:59.9,de:99.9,loja:'sh',cat:'celulares',ic:'suporte'},
- {n:'Fone bluetooth com cancelamento de ruído',p:199.9,de:299.9,loja:'ml',cat:'eletronicos',ic:'fone'},
- {n:'Smart TV 50" 4K',p:2199,de:2799,loja:'ml',cat:'eletronicos',ic:'tv'},
- {n:'Câmera de ação 4K à prova d\'água',p:499.9,de:699.9,loja:'sh',cat:'eletronicos',ic:'camera',flash:1},
- {n:'Tênis de corrida masculino amortecido',p:199.99,de:349.99,loja:'ns',cat:'tenis',ic:'tenis',tag:'Mais vendido'},
- {n:'Tênis casual feminino branco',p:149.9,de:229.9,loja:'ns',cat:'tenis',ic:'tenis'},
- {n:'Air fryer 4 litros antiaderente',p:299.9,de:449.9,loja:'ml',cat:'casa',ic:'panela',flash:1},
- {n:'Jogo de panelas 5 peças',p:189.9,de:279.9,loja:'sh',cat:'casa',ic:'panela'},
- {n:'Cama para cachorro lavável tamanho M',p:79.9,de:119.9,loja:'sh',cat:'pet',ic:'pet'},
- {n:'Ração premium cães adultos 15 kg',p:189.9,de:229.9,loja:'ml',cat:'pet',ic:'pet'},
- {n:'Escova secadora de cabelo',p:76.99,de:189,loja:'ml',cat:'beleza',ic:'secador'},
- {n:'Controle sem fio para console',p:279.9,de:369.9,loja:'ml',cat:'games',ic:'controle'},
- {n:'Jogo de chaves combinadas 12 peças',p:99.9,de:149.9,loja:'ml',cat:'ferramentas',ic:'chave'},
- {n:'Calibrador de pneus digital portátil',p:129.9,de:189.9,loja:'sh',cat:'ferramentas',ic:'pneu'},
- {n:'Capa de chuva motociclista conjunto',p:119.9,de:159.9,loja:'ml',cat:'moto',ic:'jaqueta'}
+ {n:'Capacete fechado esportivo com viseira fumê',p:449.9,de:599.9,sub:'capacetes',loja:'ml',cat:'moto',ic:'capacete',flash:1,tag:'Mais vendido'},
+ {n:'Jaqueta motociclista impermeável com proteções',p:389.9,de:529.9,sub:'vestuario',genero:'masculino',loja:'ml',cat:'moto',ic:'jaqueta'},
+ {n:'Luva de couro para moto com proteção nos dedos',p:89.9,de:139.9,sub:'protecao',loja:'sh',cat:'moto',ic:'luva',flash:1},
+ {n:'Kit disco de freio dianteiro + pastilhas',p:219.9,de:289.9,sub:'pecas',loja:'ml',cat:'moto',ic:'disco',tag:'Mais vendido'},
+ {n:'Kit relação corrente, coroa e pinhão',p:159.9,de:209.9,sub:'pecas',loja:'ml',cat:'moto',ic:'engrenagem'},
+ {n:'Bota motociclista cano médio antiderrapante',p:329.9,de:449.9,sub:'protecao',loja:'ns',cat:'moto',ic:'bota'},
+ {n:'Intercomunicador bluetooth para capacete',p:169.9,de:249.9,sub:'acessorios',loja:'sh',cat:'moto',ic:'fone',flash:1},
+ {n:'Smartphone 256 GB tela AMOLED 6,7"',p:1899,de:2499,sub:'samsung',marca:'Samsung',loja:'ml',cat:'celulares',ic:'celular',flash:1},
+ {n:'Smartphone 128 GB câmera tripla',p:1099,de:1399,sub:'motorola',marca:'Motorola',loja:'ml',cat:'celulares',ic:'celular'},
+ {n:'Suporte de celular para guidão com carregador USB',p:59.9,de:99.9,sub:'acessorios',loja:'sh',cat:'celulares',ic:'suporte'},
+ {n:'Fone bluetooth com cancelamento de ruído',p:199.9,de:299.9,sub:'audio',loja:'ml',cat:'eletronicos',ic:'fone'},
+ {n:'Smart TV 50" 4K',p:2199,de:2799,sub:'tvs',loja:'ml',cat:'eletronicos',ic:'tv'},
+ {n:'Câmera de ação 4K à prova d\'água',p:499.9,de:699.9,sub:'cameras',loja:'sh',cat:'eletronicos',ic:'camera',flash:1},
+ {n:'Tênis de corrida masculino amortecido',p:199.99,de:349.99,sub:'corrida',genero:'masculino',loja:'ns',cat:'tenis',ic:'tenis',tag:'Mais vendido'},
+ {n:'Tênis casual feminino branco',p:149.9,de:229.9,sub:'casual',genero:'feminino',loja:'ns',cat:'tenis',ic:'tenis'},
+ {n:'Air fryer 4 litros antiaderente',p:299.9,de:449.9,sub:'cozinha',loja:'ml',cat:'casa',ic:'panela',flash:1},
+ {n:'Jogo de panelas 5 peças',p:189.9,de:279.9,sub:'cozinha',loja:'sh',cat:'casa',ic:'panela'},
+ {n:'Cama para cachorro lavável tamanho M',p:79.9,de:119.9,sub:'caes',loja:'sh',cat:'pet',ic:'pet'},
+ {n:'Ração premium cães adultos 15 kg',p:189.9,de:229.9,sub:'caes',loja:'ml',cat:'pet',ic:'pet'},
+ {n:'Escova secadora de cabelo',p:76.99,de:189,sub:'cabelo',loja:'ml',cat:'beleza',ic:'secador'},
+ {n:'Controle sem fio para console',p:279.9,de:369.9,sub:'acessorios-games',loja:'ml',cat:'games',ic:'controle'},
+ {n:'Jogo de chaves combinadas 12 peças',p:99.9,de:149.9,sub:'manuais',loja:'ml',cat:'ferramentas',ic:'chave'},
+ {n:'Calibrador de pneus digital portátil',p:129.9,de:189.9,sub:'automotivas',loja:'sh',cat:'ferramentas',ic:'pneu'},
+ {n:'Capa de chuva motociclista conjunto',p:119.9,de:159.9,sub:'vestuario',loja:'ml',cat:'moto',ic:'jaqueta'}
 ].map((x,i)=>({id:i,...x,link:x.link||LINK}));
 
 
 
+
+/* Árvore de categorias da loja (menu "Categorias" e filtros).
+   'topo:1' aparece na barra de cima; as demais ficam só no menu. */
+const CATEGORIAS=[
+ {id:'moto',nome:'Moto e piloto',curto:'Moto',topo:1,ic:'capacete',subs:[['capacetes','Capacetes'],['vestuario','Vestuário'],['protecao','Equipamentos de proteção'],['pecas','Peças'],['acessorios','Acessórios para moto']]},
+ {id:'ferramentas',nome:'Ferramentas',topo:1,ic:'chave',subs:[['manuais','Ferramentas manuais'],['eletricas','Ferramentas elétricas'],['automotivas','Automotivas e oficina'],['organizacao','Caixas e organização']]},
+ {id:'celulares',nome:'Celulares',topo:1,ic:'celular',subs:[['apple','iPhone'],['samsung','Samsung'],['motorola','Motorola'],['xiaomi','Xiaomi'],['acessorios','Acessórios para celular']]},
+ {id:'eletronicos',nome:'Eletrônicos',topo:1,ic:'tv',subs:[['tvs','TVs'],['notebooks','Notebooks'],['computadores','Computadores'],['audio','Fones e áudio'],['cameras','Câmeras'],['smartwatch','Smartwatches']]},
+ {id:'tenis',nome:'Calçados',curto:'Calçados',topo:1,ic:'tenis',genero:1,subs:[['corrida','Tênis de corrida'],['casual','Tênis casual'],['sapatenis','Sapatênis'],['sapatos','Sapatos'],['botas','Coturnos e botas']]},
+ {id:'games',nome:'Games',topo:1,ic:'controle',subs:[['consoles','Consoles'],['jogos','Jogos'],['acessorios-games','Controles e acessórios']]},
+ {id:'casa',nome:'Casa e cozinha',curto:'Casa',topo:1,ic:'panela',subs:[['cozinha','Cozinha'],['moveis','Móveis'],['decoracao','Decoração'],['limpeza','Limpeza']]},
+ {id:'eletrodomesticos',nome:'Eletrodomésticos',ic:'tv',subs:[['geladeiras','Geladeiras'],['lavadoras','Máquinas de lavar'],['ar','Ar e ventilação'],['pequenos','Pequenos eletros']]},
+ {id:'esportes',nome:'Esportes e fitness',ic:'tenis',subs:[['academia','Academia'],['ciclismo','Ciclismo'],['suplementos','Suplementos']]},
+ {id:'beleza',nome:'Beleza e cuidado pessoal',ic:'secador',subs:[['cabelo','Cabelo'],['barbear','Barbear'],['perfumes','Perfumes']]},
+ {id:'pet',nome:'Pet shop',ic:'pet',subs:[['caes','Cães'],['gatos','Gatos'],['acessorios-pet','Acessórios']]},
+];
 const LOJA={ml:['Mercado Livre','s-ml'],sh:['Shopee','s-sh'],ns:['Netshoes','s-ns']};
 const R='#e30b2c',B='#1f5bff',D='#2a2e3a';
 const IC={
