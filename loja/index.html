@@ -79,7 +79,7 @@ select{font:15px Saira,sans-serif;border:1px solid var(--line);background:var(--
 .tower{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .tw-head{background:var(--red);color:#fff;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background-image:repeating-linear-gradient(135deg,#ffffff14 0 12px,transparent 12px 24px)}
 .tw-head h2{margin:0;font-size:30px;line-height:1.05}
-.busca-ml{justify-content:center}.busca-ml p{margin:0;font-size:14px;opacity:.9}
+.busca-ml{background:var(--red);color:#fff;border-radius:12px;padding:22px;margin:24px 0;display:flex;flex-direction:column;gap:10px;background-image:repeating-linear-gradient(135deg,#ffffff14 0 12px,transparent 12px 24px)}.busca-ml h2{margin:0;font-size:28px;line-height:1.05}.bml{max-width:640px}.busca-ml p{margin:0;font-size:14px;opacity:.9}
 .bml{display:flex;background:#fff;border-radius:8px;overflow:hidden}.bml input{flex:1;min-width:0;border:0;padding:12px;font-size:15px;outline:0}.bml button{border:0;background:#0d0e12;color:#fff;font-weight:700;padding:0 16px;cursor:pointer}
 .clock{display:flex;gap:6px;font:800 28px/1 "Saira Condensed",sans-serif}
 .clock b{background:#0d0e12;padding:8px 10px;border-radius:8px;min-width:52px;text-align:center}
@@ -170,11 +170,7 @@ footer a{color:#fff}
 <main class="wrap">
  <section id="ofertas">
   <div class="tower">
-   <form class="tw-head busca-ml" id="buscaML" role="search">
-    <h2>Não encontrou aqui na loja?<br>Busque aqui</h2>
-    <p>Digite o que você procura e veja na hora os resultados direto no Mercado Livre.</p>
-    <div class="bml"><input id="qML" type="search" placeholder="Ex.: capacete LS2, pneu aro 14…" aria-label="Buscar no Mercado Livre" required><button>Buscar</button></div>
-   </form>
+   <div class="tw-head"><h2>Ofertas relâmpago</h2><div><div style="font-size:13px;opacity:.85;margin-bottom:6px">Acaba em</div><div class="clock" id="clock"><b>00</b><b>00</b><b>00</b></div></div></div>
    <div class="tw-list" id="flash"></div>
   </div>
  </section>
@@ -189,6 +185,13 @@ footer a{color:#fff}
  <section>
   <div class="yt"><img src="../assets/logo-sm.jpg" alt=""><div><h2>Viu no vídeo? Está aqui.</h2><p>Todo produto que eu mostrar no canal entra nesta loja.</p></div>
   <a class="cta" href="https://www.youtube.com/@diariodamotogp" target="_blank" rel="noopener">Assistir no YouTube</a></div>
+ </section>
+ <section id="buscaml">
+  <form class="busca-ml" id="buscaML" role="search">
+   <h2>Não encontrou aqui na loja?<br>Busque aqui</h2>
+   <p>Digite o que você procura e veja na hora os resultados direto no Mercado Livre.</p>
+   <div class="bml"><input id="qML" type="search" placeholder="Ex.: capacete LS2, pneu aro 14…" aria-label="Buscar no Mercado Livre" required><button>Buscar</button></div>
+  </form>
  </section>
 </main>
 
@@ -303,6 +306,9 @@ const dr=$('drawer');
 $('favBtn').addEventListener('click',()=>{dr.classList.add('open');dr.setAttribute('aria-hidden','false')});
 function closeD(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true')}
 $('closeD').addEventListener('click',closeD);dr.addEventListener('click',e=>{if(e.target===dr)closeD()});
+const tick=()=>{const n=new Date(),end=new Date(n);end.setHours(24,0,0,0);const s=Math.floor((end-n)/1000);
+ $('clock').innerHTML=[s/3600,s%3600/60,s%60].map(v=>`<b>${String(Math.floor(v)).padStart(2,'0')}</b>`).join('')};
+tick();setInterval(tick,1000);
 $('buscaML').addEventListener('submit',e=>{e.preventDefault();const t=$('qML').value.trim();if(!t)return;
  const slug=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  window.open('https://lista.mercadolivre.com.br/'+slug,'_blank','noopener')});
