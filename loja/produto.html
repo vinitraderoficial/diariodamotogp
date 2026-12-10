@@ -33,8 +33,9 @@ header{background:var(--asf);color:#fff;box-shadow:0 2px 0 var(--red)}
 .thumbs button{width:56px;height:56px;border:1px solid var(--line);border-radius:8px;background:#f5f6f8;padding:4px}
 .thumbs button[aria-pressed=true]{border:2px solid var(--blue)}
 .thumbs svg,.thumbs img{width:100%;height:100%;object-fit:contain}
-.main{aspect-ratio:1;background:#f5f6f8;border-radius:12px;display:grid;place-items:center}
-.main svg{width:62%;height:62%}.main img{width:100%;height:100%;object-fit:contain}
+.main{position:relative;aspect-ratio:1;overflow:hidden;background:#fff;border-radius:12px;display:grid;place-items:center;touch-action:pan-y}
+.dots{display:none;justify-content:center;gap:6px;margin-top:8px}.dots i{width:7px;height:7px;border-radius:50%;background:#c9ccd3}.dots i.on{background:var(--blue)}
+.main svg{width:62%;height:62%}.main img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .cond{color:var(--mut);font-size:14px}
 h1{font-size:24px;line-height:1.25;margin:6px 0 10px;font-weight:600}
 .tag{display:inline-block;background:#ff7a00;color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:5px;margin-bottom:6px}
@@ -73,7 +74,7 @@ td:first-child{font-weight:600;width:45%}
 footer{background:var(--asf);color:#aeb4c2;margin-top:30px;padding:24px 0 34px;font-size:14px}
 footer a{color:#fff}
 @media(max-width:1000px){.box{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.buy{grid-column:1/-1}}
-@media(max-width:680px){.box{grid-template-columns:1fr}.gal{grid-template-columns:1fr}.thumbs{flex-direction:row;order:2}.price b{font-size:32px}.top{flex-wrap:wrap}.search{order:3;flex-basis:100%}}
+@media(max-width:680px){.box{grid-template-columns:1fr}.gal{grid-template-columns:1fr}.thumbs{display:none}.dots{display:flex}.price b{font-size:32px}.top{flex-wrap:wrap}.search{order:3;flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -86,7 +87,7 @@ footer a{color:#fff}
 
 <footer><div class="wrap">Esta é uma vitrine: a compra, o pagamento e a entrega acontecem na loja oficial. Os links são de afiliado; posso receber comissão, sem custo extra para você. Preços podem mudar na loja. · <a href="../privacidade.html">Privacidade</a></div></footer>
 
-<script src="produtos.js?v=20261210f"></script>
+<script src="produtos.js?v=20261210g"></script>
 <script>
 {
 const CATN=Object.fromEntries(CATEGORIAS.map(c=>[c.id,c.nome]));
@@ -105,7 +106,7 @@ else{
  const know=(p.specs||[]).slice(0,4).map(s=>`<li>${esc(s[0])}: ${esc(s[1])}</li>`).join('')||`<li>Vendido e entregue pela loja ${L[0]}</li><li>Garantia e devolução pela loja</li>`;
  app.innerHTML=`<div class="crumb"><a href="index.html">Loja</a> › <a href="index.html?cat=${p.cat}">${esc(CATN[p.cat]||p.cat)}</a>${p.sub?` › <a href="index.html?cat=${p.cat}&sub=${p.sub}">${esc((CATEGORIAS.find(c=>c.id===p.cat)?.subs.find(x=>x[0]===p.sub)||[,''])[1])}</a>`:''}</div>
  <div class="box">
-  <div class="gal"><div class="thumbs">${Array.from({length:n},(_,i)=>`<button data-i="${i}" aria-pressed="${i===0}" aria-label="Foto ${i+1}">${fotoOuIcone(p,i)}</button>`).join('')}</div><div class="main" id="main">${fotoOuIcone(p,0)}</div></div>
+  <div class="gal"><div class="thumbs">${Array.from({length:n},(_,i)=>`<button data-i="${i}" aria-pressed="${i===0}" aria-label="Foto ${i+1}">${fotoOuIcone(p,i)}</button>`).join('')}</div><div><div class="main" id="main">${fotoOuIcone(p,0)}</div><div class="dots">${n>1?Array.from({length:n},(_,i)=>`<i class="${i?"":"on"}"></i>`).join(""):""}</div></div></div>
   <div>
    <div class="cond">Novo</div>${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}
    <h1>${esc(p.n)}</h1>
@@ -125,9 +126,14 @@ else{
  <div class="sec"><h2>Características</h2><table>${specs.map(s=>`<tr><td>${esc(s[0])}</td><td>${esc(s[1])}</td></tr>`).join('')}</table></div>
  <div class="sec"><h2>Descrição</h2><div class="desc">${esc(desc)}</div>${p.desc?'':'<p class="note">Produto de exemplo.</p>'}</div>
  ${rel.length?`<div class="sec"><h2>Você também pode gostar</h2><div class="rel">${rel.map(r=>`<a href="produto.html?id=${r.id}"><div class="p">${fotoOuIcone(r)}</div><div class="t">${esc(r.n)}<b>${brl(r.p)}</b></div></a>`).join('')}</div></div>`:''}`;
- app.querySelector('.thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  for(const t of app.querySelectorAll('.thumbs button'))t.setAttribute('aria-pressed',t===b);
-  document.getElementById('main').innerHTML=fotoOuIcone(p,+b.dataset.i)});
+ let cur=0;const go=i=>{cur=(i+n)%n;document.getElementById('main').innerHTML=fotoOuIcone(p,cur);
+  app.querySelectorAll('.thumbs button').forEach((t,k)=>t.setAttribute('aria-pressed',k===cur));
+  app.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===cur))};
+ app.querySelector('.thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+ {const m=document.getElementById('main');let x0=null,y0=0;
+  m.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  m.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+   if(n>1&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1))})}
  document.getElementById('fav').addEventListener('click',e=>{const on=favs.includes(p.id);favs=on?favs.filter(x=>x!==p.id):[...favs,p.id];
   try{localStorage.setItem('dmgp-favs',JSON.stringify(favs))}catch(err){}
   e.currentTarget.setAttribute('aria-pressed',!on);e.currentTarget.textContent=on?'Adicionar aos favoritos':'Salvo nos favoritos'});

@@ -83,15 +83,18 @@ select{font:15px Saira,sans-serif;border:1px solid var(--line);background:var(--
 .bml{display:flex;background:#fff;border-radius:8px;overflow:hidden}.bml input{flex:1;min-width:0;border:0;padding:12px;font-size:15px;outline:0}.bml button{border:0;background:#0d0e12;color:#fff;font-weight:700;padding:0 16px;cursor:pointer}
 .clock{display:flex;gap:6px;font:800 28px/1 "Saira Condensed",sans-serif}
 .clock b{background:#0d0e12;padding:8px 10px;border-radius:8px;min-width:52px;text-align:center}
-.tw-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:14px}
+.tw-wrap{position:relative;min-width:0}
+.tw-list{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;gap:12px;padding:14px}
+.tw-list::-webkit-scrollbar{display:none}
+.tw-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#111;font-size:26px;line-height:1;box-shadow:0 4px 14px #0006;cursor:pointer}.tw-arr.l{left:6px}.tw-arr.r{right:6px}
 .tw-list .card{flex:0 0 200px;scroll-snap-align:start}
 /* grade */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0000001c}
-.pic{position:relative;aspect-ratio:1;background:var(--soft);display:grid;place-items:center}
+.pic{position:relative;aspect-ratio:1;flex:none;overflow:hidden;background:#fff;display:grid;place-items:center}
 .pic .go{position:absolute;inset:0;display:grid;place-items:center}
-.pic img{width:100%;height:100%;object-fit:cover}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:6px}
 .pic svg{width:100%;height:100%;padding:20%}
 .store{position:absolute;left:8px;top:8px;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;color:#fff;pointer-events:none}
 .s-ml{background:#2d3277}.s-sh{background:#ee4d2d}.s-ns{background:#6a1b9a}
@@ -171,7 +174,7 @@ footer a{color:#fff}
  <section id="ofertas">
   <div class="tower">
    <div class="tw-head"><h2>Ofertas relâmpago</h2><div><div style="font-size:13px;opacity:.85;margin-bottom:6px">Acaba em</div><div class="clock" id="clock"><b>00</b><b>00</b><b>00</b></div></div></div>
-   <div class="tw-list" id="flash"></div>
+   <div class="tw-wrap"><button class="tw-arr l" data-d="-1" aria-label="Anterior">‹</button><div class="tw-list" id="flash"></div><button class="tw-arr r" data-d="1" aria-label="Próximo">›</button></div>
   </div>
  </section>
  <section id="produtos">
@@ -217,7 +220,7 @@ footer a{color:#fff}
  <div id="favList"></div>
 </div></div>
 
-<script src="produtos.js?v=20261210f"></script>
+<script src="produtos.js?v=20261210g"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -309,6 +312,7 @@ $('closeD').addEventListener('click',closeD);dr.addEventListener('click',e=>{if(
 const tick=()=>{const n=new Date(),end=new Date(n);end.setHours(24,0,0,0);const s=Math.floor((end-n)/1000);
  $('clock').innerHTML=[s/3600,s%3600/60,s%60].map(v=>`<b>${String(Math.floor(v)).padStart(2,'0')}</b>`).join('')};
 tick();setInterval(tick,1000);
+document.querySelectorAll('.tw-arr').forEach(b=>b.addEventListener('click',()=>{const l=$('flash');l.scrollBy({left:b.dataset.d*l.clientWidth*.8,behavior:'smooth'})}));
 $('buscaML').addEventListener('submit',e=>{e.preventDefault();const t=$('qML').value.trim();if(!t)return;
  const slug=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
  window.open('https://lista.mercadolivre.com.br/'+slug,'_blank','noopener')});
