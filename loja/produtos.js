@@ -1,7 +1,7 @@
 /* Dados e utilidades compartilhados pela loja (index.html e produto.html) */
 /* ====== PRODUTOS DA LOJA DO DIÁRIO ======
    n: nome   p: preço   de: preço antigo (opcional)
-   loja: ml = Mercado Livre, sh = Shopee, ns = Netshoes
+   loja: ml = Mercado Livre (por enquanto só Mercado Livre)
    cat: moto, celulares, eletronicos, tenis, casa, pet, beleza, games, ferramentas
    fotos: lista de endereços das fotos (opcional; sem foto aparece um ícone)
    desc: descrição   specs: lista de [característica, valor]
@@ -138,7 +138,7 @@ const PRODUTOS=[
  {"n":"Controle Sem Fio Xbox Series X|S Robot White","p":394.73,"cat":"games","sub":"acessorios-games","marca":"Microsoft","loja":"ml","ic":"controle","link":"https://meli.la/2CsXszb","real":1,"vendedor_nota":"4,8 (mais de 50 mil vendidos)","atualizado":"2026-12-10","fotos":["https://http2.mlstatic.com/D_NQ_NP_2X_791846-MLU70663323517_072023-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_979893-MLU70663959265_072023-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_937381-MLU70663959267_072023-F.webp"],"specs":[["Marca","Microsoft Xbox"],["Modelo","Wireless Controller"],["Plataforma","Xbox Series X|S, Xbox One e PC"],["Cor","Branco"]],"de":620,"desc":"Produto vendido no Mercado Livre.\n\n• Controle original Microsoft\n• Funciona também no PC\n\nConfira tamanho, cor e prazo de entrega direto no anúncio."},
  {"n":"Óleo Mobil Super Moto 4T 20W50 Mineral 1 Litro","p":38.53,"cat":"moto","sub":"pecas","marca":"Mobil","loja":"ml","ic":"chave","link":"https://meli.la/33Y1UKb","real":1,"vendedor_nota":"4,9 (mais de 100 mil vendidos)","atualizado":"2026-12-10","fotos":["https://http2.mlstatic.com/D_NQ_NP_2X_923695-MLA120081211808_112026-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_981454-MLA120094095556_112026-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_871171-MLA120093214718_112026-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_648309-MLA120093861082_112026-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_873674-MLA113585997938_072026-F.webp"],"specs":[["Marca","Mobil"],["Tipo","Mineral 4T"],["Viscosidade","20W-50"],["Volume","1 litro"]],"de":40,"tag":"Mais vendido","desc":"Produto para moto e piloto, vendido no Mercado Livre.\n\n• Mais de 100 mil vendidos\n• Indicado para CG, Fan, Bros e motos 4 tempos\n\nConfira tamanho, cor e prazo de entrega direto no anúncio."},
  {"n":"Vela de Ignição NGK CPR8EA-9 para CG 125/150/160, Bros, Titan e Fan","p":34,"cat":"moto","sub":"pecas","marca":"NGK","loja":"ml","ic":"chave","link":"https://meli.la/1H1YQhA","real":1,"vendedor_nota":"5,0 (mais de 1000 vendidos)","atualizado":"2026-12-10","fotos":["https://http2.mlstatic.com/D_NQ_NP_2X_745266-MLB71087442226_082023-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_967373-MLB71087442230_082023-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_891703-MLB71087411720_082023-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_767606-MLB71125543855_082023-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_784453-MLB71087636164_082023-F.webp"],"specs":[["Marca","NGK"],["Modelo","CPR8EA-9"],["Quantidade","1 vela"],["Aplicação","CG 125/150/160, Bros, Titan, Fan, Start, Cargo"]],"desc":"Produto para moto e piloto, vendido no Mercado Livre.\n\n• Vela original NGK\n• Nota 5,0\n\nConfira tamanho, cor e prazo de entrega direto no anúncio."},
- {"n":"Bota motociclista cano médio antiderrapante","p":329.9,"de":449.9,"sub":"protecao","loja":"ns","cat":"moto","ic":"bota","link":"https://meli.la/1oVrQN5"},
+ {"n":"Tênis Motociclista Cano Médio em Couro Betterman Beagle","p":429,"cat":"moto","sub":"protecao","marca":"Betterman","loja":"ml","ic":"tenis","link":"https://meli.la/2ByCadw","real":1,"vendedor_nota":"4,8 (mais de 50 vendidos)","atualizado":"2026-12-10","fotos":["https://http2.mlstatic.com/D_NQ_NP_2X_631121-MLB87056174757_072025-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_780743-MLB86733326542_072025-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_896144-MLA88853192324_082025-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_901690-MLB86732960694_072025-F.webp","https://http2.mlstatic.com/D_NQ_NP_2X_900338-MLB86732861738_072025-F.webp"],"specs":[["Marca","Betterman"],["Modelo","Beagle"],["Material","Couro"],["Cano","Médio"],["Cor","All black"],["Uso","Motociclismo e viagens"]],"genero":"masculino","desc":"Produto para moto e piloto, vendido no Mercado Livre.\n\n• Cara de tênis, proteção de bota\n• Couro legítimo, cano médio protege o tornozelo\n\nConfira tamanho, cor e prazo de entrega direto no anúncio."},
 ].map((x,i)=>({id:i,...x,link:x.link||LINK}));
 
 
@@ -162,7 +162,7 @@ const CATEGORIAS=[
  {id:'beleza',nome:'Beleza e cuidado pessoal',ic:'secador',subs:[['cabelo','Cabelo'],['barbear','Barbear'],['perfumes','Perfumes']]},
  {id:'pet',nome:'Pet shop',ic:'pet',subs:[['caes','Cães'],['gatos','Gatos'],['acessorios-pet','Acessórios']]},
 ];
-const LOJA={ml:['Mercado Livre','s-ml'],sh:['Shopee','s-sh'],ns:['Netshoes','s-ns']};
+const LOJA={ml:['Mercado Livre','s-ml']};
 const R='#e30b2c',B='#1f5bff',D='#2a2e3a';
 const IC={
  capacete:`<path d="M10 40a22 22 0 0 1 44 0v8H18a8 8 0 0 1-8-8z" fill="${R}"/><path d="M30 30h22v10H34a4 4 0 0 1-4-4z" fill="${D}"/><path d="M14 44h40" stroke="#fff" stroke-width="3"/>`,
