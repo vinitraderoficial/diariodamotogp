@@ -10,7 +10,7 @@ const items=fs.readFileSync(require('path').join(__dirname,'items.jsonl'),'utf8'
 const have=new Set(list.map(p=>p.link));
 const novos=[];
 for(const it of items){const o=it.o;if(!o.link||have.has(o.link))continue;
- const e={n:it.n,p:o.p,cat:it.cat,sub:it.sub,marca:it.marca,loja:'ml',ic:it.ic,link:o.link,real:1,vendedor_nota:(o.r?String(o.r).replace('.',',')+' ':'')+(o.v?'('+o.v.replace('Novo  |  ','').replace(/^\+/,'mais de ')+')':''),atualizado:'2026-12-10',fotos:o.ids.map(U),specs:o.specs};
+ const e={n:it.n,p:o.p,cat:it.cat,sub:it.sub,marca:it.marca,loja:'ml',ic:it.ic,link:o.link,real:1,vendedor_nota:(o.r?String(o.r).replace('.',',')+' ':'')+(o.v?'('+o.v.replace('Novo  |  ','').replace(/^\+/,'mais de ')+')':''),atualizado:(process.env.DATA||'2026-12-10'),fotos:o.ids.map(U),specs:o.specs};
  if(o.de&&+o.de>o.p)e.de=+o.de; for(const k of['genero','tag','flash'])if(it[k])e[k]=it[k];
  const intro={celulares:'Celular novo, vendido no Mercado Livre com garantia.',tenis:'Calçado original, vendido no Mercado Livre.',moto:'Produto para moto e piloto, vendido no Mercado Livre.',ferramentas:'Ferramenta vendida no Mercado Livre.',eletronicos:'Produto eletrônico novo, vendido no Mercado Livre.',eletrodomesticos:'Eletrodoméstico novo, vendido no Mercado Livre.',casa:'Produto para casa, vendido no Mercado Livre.'}[it.cat]||'Produto vendido no Mercado Livre.';
  e.desc=intro+'\n\n'+((o.k&&o.k.length?o.k:o.specs.map(s=>s[0]+': '+s[1])).map(x=>'• '+x.replace(/\.$/,'')).join('\n'))+'\n\nConfira tamanho, cor e prazo de entrega direto no anúncio.';
